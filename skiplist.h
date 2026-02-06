@@ -6,6 +6,7 @@
 #ifndef SKIPLIST_MALLOC
 #include <stdlib.h>
 #define SKIPLIST_MALLOC (malloc)
+#define SKIPLIST_FREE (free)
 #endif
 
 #ifndef SKIPLIST_MEMSET
@@ -55,6 +56,8 @@ int SkipList_Contains(SkipList *l, void *data);
 void SkipList_Print(SkipList *l, SkipList_ToString tostring);
 void SkipList_Init(SkipList *l, SkipList_Compare compare);
 void SkipList_Insert(SkipList *l, void *data);
+void SkipList_Remove(SkipList *l, void *data);
+
 SkipListNode *SkipListNode_New(void *data, SkipListNode *next, SkipListNode *down);
 
 #endif // SKIPLIST_H

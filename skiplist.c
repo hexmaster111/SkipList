@@ -63,6 +63,28 @@ void SkipList_Insert(SkipList *l, void *data)
     l->size++;
 }
 
+void SkipList_Remove(SkipList *l, void *data)
+{
+    SkipListNode *now, *temp;
+    now = l->top;
+
+    while (now)
+    {
+        now = SkipList_SlideRight(l, now, data);
+        if ((now->next != 0) && (l->compare(now->next->data, data) == 0))
+        {
+            temp = now->next;
+            now->next = now->next->next;
+            SKIPLIST_FREE(temp);
+            if (now->down == NULL)
+            {
+                l->size--;
+            }
+        }
+        now = now->down;
+    }
+}
+
 void SkipList_Init(SkipList *l, SkipList_Compare compare)
 {
     l->size = 0;
